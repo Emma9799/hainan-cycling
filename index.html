@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>海南西线骑行 · 三亚→海口</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+<style>
+body { font-family:'PingFang SC','Noto Sans SC',system-ui,-apple-system,sans-serif; }
+.day-card:active { transform:scale(0.98); }
+.nav-btn { background:linear-gradient(135deg,#16a34a,#15803d); box-shadow:0 2px 12px rgba(22,163,74,0.35); }
+.nav-btn:active { transform:scale(0.96); }
+.fab { width:56px;height:56px; background:linear-gradient(135deg,#0d9488,#0f766e); box-shadow:0 4px 20px rgba(13,148,136,0.45); }
+.fab:active { transform:scale(0.9); }
+.journal-panel { transform:translateY(100%); transition:transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+.journal-panel.open { transform:translateY(0); }
+.journal-overlay { opacity:0;pointer-events:none; transition:opacity 0.35s; }
+.journal-overlay.open { opacity:1;pointer-events:auto; }
+.entry-photo { max-height:180px; object-fit:cover; border-radius:12px; }
+@keyframes pulse-warn { 0%,100%{opacity:1} 50%{opacity:0.6} }
+.pulse-warn { animation:pulse-warn 1.5s infinite; }
+@media (min-width:640px) {
+  .journal-panel { width:420px; left:50%; transform:translate(-50%,100%); }
+  .journal-panel.open { transform:translate(-50%,0); }
+}
+</style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+<header class="bg-gradient-to-r from-teal-700 to-teal-600 text-white sticky top-0 z-40 shadow-lg">
+  <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between">
+    <div class="flex items-center gap-2"><i class="fa fa-bicycle text-xl"></i><span class="font-bold text-sm">西线骑行 · 三亚→海口</span></div>
+    <div class="flex items-center gap-3 text-xs"><span class="bg-white/20 px-2 py-0.5 rounded-full">6天</span><span class="bg-white/20 px-2 py-0.5 rounded-full">~480km</span></div>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-3 py-4 space-y-4">
+
+<section class="text-center py-4">
+  <h2 class="text-2xl font-bold text-stone-900 mb-1">三亚骑回海口 · 西线慢行</h2>
+  <p class="text-stone-400 text-xs">东线已完成。西线更原生态——盐田日落、火山礁石、东坡书院、渔港烟火。</p>
+  <div class="flex justify-center gap-2 mt-3 text-xs flex-wrap">
+    <div class="bg-white rounded-lg px-3 py-1.5 shadow-sm border">6天</div><div class="bg-white rounded-lg px-3 py-1.5 shadow-sm border">~480km</div><div class="bg-white rounded-lg px-3 py-1.5 shadow-sm border">日均~80km</div><div class="bg-white rounded-lg px-3 py-1.5 shadow-sm border">6:00出发·午前收工</div>
+  </div>
+</section>
+
+<section>
+  <div class="bg-white rounded-2xl shadow-sm border p-3 sm:p-5">
+    <h3 class="font-bold text-stone-800 mb-2 flex items-center gap-2 text-sm"><i class="fa fa-map text-teal-600"></i>路线总览</h3>
+    <svg viewBox="0 0 400 550" class="w-full max-w-md mx-auto">
+      <defs><linearGradient id="rg" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#e8734a"/><stop offset="20%" stop-color="#f59e0b"/><stop offset="40%" stop-color="#84cc16"/><stop offset="60%" stop-color="#0d9488"/><stop offset="80%" stop-color="#6366f1"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+      <rect width="400" height="550" fill="#f0f9f9" rx="12"/>
+      <path d="M195,48 C262,43 302,78 317,138 C332,208 327,278 297,338 C267,388 232,418 195,428 C157,432 122,413 102,368 C82,318 72,268 77,218 C82,168 97,128 122,98 C150,68 177,53 195,48 Z" fill="#f5f0e8" stroke="#d4c8b0" stroke-width="1.5"/>
+      <path d="M195,55 C250,58 290,90 310,140 C330,195 325,260 295,330 C265,390 230,420 195,425" fill="none" stroke="#d4d4d4" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.6"/>
+      <path d="M195,425 C160,418 145,385 125,370 C100,350 82,320 78,285 C74,255 76,230 82,210 C88,185 90,175 100,155 L120,148 L135,108 L155,80 L180,68 L195,55" fill="none" stroke="url(#rg)" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="195" cy="425" r="5" fill="#e8734a"><animate attributeName="r" values="5;9;5" dur="2s" repeatCount="indefinite"/></circle><text x="208" y="428" class="text-[10px] font-bold" fill="#d44c1a">三亚</text>
+      <circle cx="135" cy="370" r="4" fill="#f59e0b"/><text x="78" y="362" class="text-[9px] font-bold" fill="#b45309">莺歌海</text>
+      <circle cx="78" cy="285" r="4" fill="#f59e0b"/><text x="48" y="278" class="text-[9px] font-bold" fill="#b45309">东方</text>
+      <circle cx="82" cy="210" r="4" fill="#f59e0b"/><text x="90" y="203" class="text-[9px] font-bold" fill="#b45309">棋子湾</text>
+      <circle cx="100" cy="155" r="4" fill="#f59e0b"/><text x="108" y="150" class="text-[9px] font-bold" fill="#b45309">洋浦</text>
+      <circle cx="128" cy="140" r="3" fill="#e8734a"/><text x="136" y="138" class="text-[8px] fill-rose-600">东坡书院</text>
+      <circle cx="135" cy="108" r="4" fill="#f59e0b"/><text x="143" y="103" class="text-[9px] font-bold" fill="#b45309">临高</text>
+      <circle cx="195" cy="55" r="5" fill="#2563eb"><animate attributeName="r" values="5;9;5" dur="2s" repeatCount="indefinite"/></circle><text x="208" y="58" class="text-[10px] font-bold" fill="#1d4ed8">海口</text>
+      <text x="200" y="250" class="text-[10px] fill-stone-400" text-anchor="middle" font-style="italic">海南岛</text>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <h3 class="font-bold text-stone-800 mb-3 flex items-center gap-2 text-sm"><i class="fa fa-calendar-check-o text-teal-600"></i>每日行程 · 点击展开</h3>
+  <div class="space-y-3">
+
+    <!-- ===== Day 1 ===== -->
+    <div class="day-card bg-white rounded-2xl shadow-sm border overflow-hidden">
+      <div class="p-4 cursor-pointer flex items-center gap-3" onclick="toggleDay(this)">
+        <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-rose-500 font-bold shrink-0">1</div>
+        <div class="flex-1 min-w-0"><div class="font-bold text-sm">三亚 → 莺歌海镇</div><div class="text-xs text-stone-400">G225向西，经崖城、九所、黄流</div></div>
+        <div class="text-right shrink-0"><div class="font-bold text-rose-500">~90km</div><div class="text-xs text-stone-400">约5.5h</div></div>
+        <i class="fa fa-chevron-down text-stone-300 text-sm transition-transform duration-300"></i>
+      </div>
+      <div class="hidden border-t border-stone-50">
+        <a href="https://uri.amap.com/navigation?to=108.7000,18.5100,莺歌海镇&mode=cycle" target="_blank" rel="noopener" class="nav-btn mx-4 mt-3 flex items-center justify-center gap-2 text-white font-bold py-3 px-4 rounded-xl text-sm"><i class="fa fa-map-marker"></i> 打开高德导航到莺歌海</a>
+        <div class="p-4 space-y-3">
+          <div class="bg-amber-50 rounded-xl p-3"><h5 class="font-bold text-amber-800 text-xs mb-1"><i class="fa fa-star"></i> 亮点</h5><p class="text-xs text-amber-700">莺歌海盐场——海南最大盐田。下午5点后光线最美，一望无际的盐田倒映天空，「天空之镜」既视感。免费开放。</p></div>
+          <div class="bg-cyan-50 rounded-xl p-3"><h5 class="font-bold text-cyan-800 text-xs mb-1"><i class="fa fa-shopping-cart"></i> 补给站</h5>
+            <div class="space-y-1 text-xs text-cyan-700">
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">25km</span><span>📍<strong>崖州镇</strong>——路边便利店，补水/零食。出发时带2L水，到这里看情况补</span></div>
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">55km</span><span>📍<strong>九所镇</strong>——小超市，可买水+香蕉</span></div>
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">70km</span><span>⭐<strong>黄流镇</strong>——午饭吃黄流老鸭，补水+买零食，今天的<strong>主要补给点</strong></span></div>
+            </div>
+            <p class="text-[11px] text-cyan-600 mt-2"><i class="fa fa-info-circle"></i> 城镇密集，补给无忧。黄流到莺歌海仅20km，吃完午饭轻松到达。</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-purple-50 rounded-xl p-3"><h5 class="font-bold text-purple-800 text-xs mb-1"><i class="fa fa-home"></i> 住</h5><p class="text-xs text-purple-700">盐场附近民宿<br><span class="text-purple-400 text-[10px]">~100-150元</span></p></div>
+            <div class="bg-green-50 rounded-xl p-3"><h5 class="font-bold text-green-800 text-xs mb-1"><i class="fa fa-cutlery"></i> 吃</h5><p class="text-xs text-green-700">黄流老鸭（白切）<br><span class="text-green-400 text-[10px]">~40元/人，午饭</span></p></div>
+          </div>
+          <p class="text-[11px] text-stone-400"><i class="fa fa-lightbulb-o text-amber-400"></i> 全程最长但全平路。6:00出发，中午黄流镇吃老鸭，下午2点前到莺歌海。放好行李睡午觉，傍晚看盐场日落。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Day 2 ===== -->
+    <div class="day-card bg-white rounded-2xl shadow-sm border overflow-hidden">
+      <div class="p-4 cursor-pointer flex items-center gap-3" onclick="toggleDay(this)">
+        <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-500 font-bold shrink-0">2</div>
+        <div class="flex-1 min-w-0"><div class="font-bold text-sm">莺歌海 → 东方市</div><div class="text-xs text-stone-400">沿海边小路往西北，经板桥、感城</div></div>
+        <div class="text-right shrink-0"><div class="font-bold text-orange-500">~75km</div><div class="text-xs text-stone-400">约4.5h</div></div>
+        <i class="fa fa-chevron-down text-stone-300 text-sm transition-transform duration-300"></i>
+      </div>
+      <div class="hidden border-t border-stone-50">
+        <a href="https://uri.amap.com/navigation?to=108.6500,19.1000,东方市&mode=cycle" target="_blank" rel="noopener" class="nav-btn mx-4 mt-3 flex items-center justify-center gap-2 text-white font-bold py-3 px-4 rounded-xl text-sm"><i class="fa fa-map-marker"></i> 打开高德导航到东方市</a>
+        <div class="p-4 space-y-3">
+          <div class="bg-amber-50 rounded-xl p-3"><h5 class="font-bold text-amber-800 text-xs mb-1"><i class="fa fa-star"></i> 亮点</h5><p class="text-xs text-amber-700">鱼鳞洲——海角灯塔+礁石海岸线，晴天傍晚渔船归港，整片金色。灯塔可登顶俯瞰北部湾。免费。</p></div>
+          <div class="bg-cyan-50 rounded-xl p-3"><h5 class="font-bold text-cyan-800 text-xs mb-1"><i class="fa fa-shopping-cart"></i> 补给站</h5>
+            <div class="space-y-1 text-xs text-cyan-700">
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">0km</span><span>⚠️<strong>莺歌海出发前</strong>——镇上补给有限！出发前在民宿附近小店买够水（至少2L+1瓶宝矿力）</span></div>
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">30km</span><span>📍<strong>板桥镇</strong>——路边小卖部补水，可买冰椰子（海南骑行最佳补给）</span></div>
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">50km</span><span>⭐<strong>感城镇</strong>——休息吃粉汤，补水+买零食，<strong>中午主要补给点</strong></span></div>
+            </div>
+            <p class="text-[11px] text-cyan-600 mt-2"><i class="fa fa-info-circle"></i> 板桥→感城段是沿海村道，补给稀少。感城到东方市仅25km，下午轻松到。</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-purple-50 rounded-xl p-3"><h5 class="font-bold text-purple-800 text-xs mb-1"><i class="fa fa-home"></i> 住</h5><p class="text-xs text-purple-700">市区连锁（如家/汉庭）<br><span class="text-purple-400 text-[10px]">~120-180元</span></p></div>
+            <div class="bg-green-50 rounded-xl p-3"><h5 class="font-bold text-green-800 text-xs mb-1"><i class="fa fa-cutlery"></i> 吃</h5><p class="text-xs text-green-700">东方烤乳猪 + 海鲜排档<br><span class="text-green-400 text-[10px]">~60元/人</span></p></div>
+          </div>
+          <p class="text-[11px] text-stone-400"><i class="fa fa-lightbulb-o text-amber-400"></i> 沿海村道风景好且无货车，尽量别走G225。感城镇歇脚吃粉汤。莺歌海出发前一定补好水。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Day 3 ===== -->
+    <div class="day-card bg-white rounded-2xl shadow-sm border overflow-hidden">
+      <div class="p-4 cursor-pointer flex items-center gap-3" onclick="toggleDay(this)">
+        <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-500 font-bold shrink-0">3</div>
+        <div class="flex-1 min-w-0"><div class="font-bold text-sm">东方 → 棋子湾 / 昌化镇</div><div class="text-xs text-stone-400">离开G225往海边，经三家镇、四更镇</div></div>
+        <div class="text-right shrink-0"><div class="font-bold text-amber-500">~70km</div><div class="text-xs text-stone-400">约4h</div></div>
+        <i class="fa fa-chevron-down text-stone-300 text-sm transition-transform duration-300"></i>
+      </div>
+      <div class="hidden border-t border-stone-50">
+        <a href="https://uri.amap.com/navigation?to=108.6800,19.3350,棋子湾&mode=cycle" target="_blank" rel="noopener" class="nav-btn mx-4 mt-3 flex items-center justify-center gap-2 text-white font-bold py-3 px-4 rounded-xl text-sm"><i class="fa fa-map-marker"></i> 打开高德导航到棋子湾</a>
+        <div class="p-4 space-y-3">
+          <div class="bg-amber-50 rounded-xl p-3"><h5 class="font-bold text-amber-800 text-xs mb-1"><i class="fa fa-star"></i> 亮点</h5><p class="text-xs text-amber-700">棋子湾——西线最美海岸，没有之一。火山岩礁石+野生仙人掌+原始沙滩。分大角/中角/小角，<strong>小角看日落角度最佳</strong>。几乎没有游客。</p></div>
+          <div class="bg-red-50 rounded-xl p-3 border border-red-200"><h5 class="font-bold text-red-800 text-xs mb-1 pulse-warn"><i class="fa fa-exclamation-triangle"></i> 补给站 ⚠️ 全程最需要认真对待的一天</h5>
+            <div class="space-y-1 text-xs text-red-700">
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">0km</span><span>🚨<strong>东方市区出发前！</strong>——这是你到洋浦之前<strong>最后的大城市</strong>。务必买够：3L水+2瓶电解质+面包/饼干/士力架。不要侥幸！</span></div>
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">25km</span><span>📍<strong>三家镇</strong>——路边小卖部，补水（水+冰椰子），不可依赖</span></div>
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">45km</span><span>📍<strong>四更镇</strong>——路边小卖部，<strong>到棋子湾前最后一个补给机会</strong>，务必在这里补满水</span></div>
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">70km</span><span>⚠️<strong>棋子湾/昌化镇</strong>——住宿区商店极少且可能关门早，到店后立刻确认饮用水</span></div>
+            </div>
+            <p class="text-[11px] text-red-600 mt-2"><i class="fa fa-warning"></i> 四更镇→棋子湾段<strong>几乎没有任何补给</strong>。这段25km必须带够水+干粮。这是西线补给最困难的一段，不要赌。</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-purple-50 rounded-xl p-3"><h5 class="font-bold text-purple-800 text-xs mb-1"><i class="fa fa-home"></i> 住</h5><p class="text-xs text-purple-700">棋子湾民宿/昌化镇客栈<br><span class="text-purple-400 text-[10px]">~120-200元</span><br><span class="text-red-400 text-[10px]">⚠ 住宿最少，提前订</span></p></div>
+            <div class="bg-green-50 rounded-xl p-3"><h5 class="font-bold text-green-800 text-xs mb-1"><i class="fa fa-cutlery"></i> 吃</h5><p class="text-xs text-green-700">昌化渔港海鲜大排档<br><span class="text-green-400 text-[10px]">~50-70元/人</span></p></div>
+          </div>
+          <p class="text-[11px] text-stone-400"><i class="fa fa-lightbulb-o text-amber-400"></i> 东方出发前是关键——水、电解质、干粮缺一不可。四更到棋子湾段荒芜但风景绝美，做好准备就是享受。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Day 4 ===== -->
+    <div class="day-card bg-white rounded-2xl shadow-sm border overflow-hidden">
+      <div class="p-4 cursor-pointer flex items-center gap-3" onclick="toggleDay(this)">
+        <div class="w-10 h-10 rounded-full bg-lime-100 flex items-center justify-center text-lime-600 font-bold shrink-0">4</div>
+        <div class="flex-1 min-w-0"><div class="font-bold text-sm">棋子湾 → 洋浦 / 白马井</div><div class="text-xs text-stone-400">沿海岸线北上，过海尾镇、海头镇</div></div>
+        <div class="text-right shrink-0"><div class="font-bold text-lime-600">~80km</div><div class="text-xs text-stone-400">约5h</div></div>
+        <i class="fa fa-chevron-down text-stone-300 text-sm transition-transform duration-300"></i>
+      </div>
+      <div class="hidden border-t border-stone-50">
+        <a href="https://uri.amap.com/navigation?to=109.2000,19.7400,洋浦千年古盐田&mode=cycle" target="_blank" rel="noopener" class="nav-btn mx-4 mt-3 flex items-center justify-center gap-2 text-white font-bold py-3 px-4 rounded-xl text-sm"><i class="fa fa-map-marker"></i> 打开高德导航到洋浦</a>
+        <div class="p-4 space-y-3">
+          <div class="bg-amber-50 rounded-xl p-3"><h5 class="font-bold text-amber-800 text-xs mb-1"><i class="fa fa-star"></i> 亮点</h5><p class="text-xs text-amber-700">千年古盐田——1200年古法晒盐活态遗产。火山石凿成的盐槽密密麻麻铺在海边，下午光线斜照非常有质感。<strong>不要踩踏正在使用的盐槽。</strong></p></div>
+          <div class="bg-cyan-50 rounded-xl p-3"><h5 class="font-bold text-cyan-800 text-xs mb-1"><i class="fa fa-shopping-cart"></i> 补给站</h5>
+            <div class="space-y-1 text-xs text-cyan-700">
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">0km</span><span>⚠️<strong>棋子湾出发前</strong>——住宿区补给有限，出发前在民宿/客栈确认饮用水，至少带2L</span></div>
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">30km</span><span>⭐<strong>海尾镇</strong>——小卖部+小吃店，<strong>今天最重要的中间补给点</strong>。补水+吃碗粉汤，休息20分钟</span></div>
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">55km</span><span>📍<strong>海头镇</strong>——小卖部补水，过了这里一路到洋浦都不缺补给</span></div>
+            </div>
+            <p class="text-[11px] text-cyan-600 mt-2"><i class="fa fa-info-circle"></i> 棋子湾→海尾30km是今天最长的无补给段，出发带够水。海尾之后城镇密度明显增加。</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-purple-50 rounded-xl p-3"><h5 class="font-bold text-purple-800 text-xs mb-1"><i class="fa fa-home"></i> 住</h5><p class="text-xs text-purple-700">洋浦迎宾馆/白马井酒店<br><span class="text-purple-400 text-[10px]">~130-180元</span></p></div>
+            <div class="bg-green-50 rounded-xl p-3"><h5 class="font-bold text-green-800 text-xs mb-1"><i class="fa fa-cutlery"></i> 吃</h5><p class="text-xs text-green-700">古盐田盐焗鸡+盐焗蛋<br><span class="text-green-400 text-[10px]">~50元/只</span></p></div>
+          </div>
+          <p class="text-[11px] text-stone-400"><i class="fa fa-lightbulb-o text-amber-400"></i> 海尾镇是黄金中间休息点。下午4点前赶到古盐田。买几个盐焗蛋当明天路粮——比士力架好吃一百倍。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Day 5 ===== -->
+    <div class="day-card bg-white rounded-2xl shadow-sm border overflow-hidden">
+      <div class="p-4 cursor-pointer flex items-center gap-3" onclick="toggleDay(this)">
+        <div class="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center text-teal-500 font-bold shrink-0">5</div>
+        <div class="flex-1 min-w-0"><div class="font-bold text-sm">洋浦 → 东坡书院 → 临高</div><div class="text-xs text-stone-400">上午绕中和镇看东坡书院，下午到临高</div></div>
+        <div class="text-right shrink-0"><div class="font-bold text-teal-500">~75km</div><div class="text-xs text-stone-400">约4.5h</div></div>
+        <i class="fa fa-chevron-down text-stone-300 text-sm transition-transform duration-300"></i>
+      </div>
+      <div class="hidden border-t border-stone-50">
+        <a href="https://uri.amap.com/navigation?to=109.3500,19.7400,东坡书院&mode=cycle" target="_blank" rel="noopener" class="nav-btn mx-4 mt-3 flex items-center justify-center gap-2 text-white font-bold py-3 px-4 rounded-xl text-sm"><i class="fa fa-map-marker"></i> 打开高德导航到东坡书院</a>
+        <p class="text-[11px] text-stone-400 text-center mt-2">上午骑到东坡书院参观后，再导航到临高（约30km）</p>
+        <div class="p-4 space-y-3">
+          <div class="bg-amber-50 rounded-xl p-3"><h5 class="font-bold text-amber-800 text-xs mb-1"><i class="fa fa-star"></i> 亮点</h5><p class="text-xs text-amber-700"><strong>东坡书院</strong>——1097年苏东坡被贬儋州时居住和讲学的地方，海南最重要的历史人文遗址。院内载酒堂、东坡井、古榕树都值得细品。门票约20元。<br><br><strong>临高角</strong>——下午到临高后去，解放海南登陆点+百年灯塔。傍晚渔港看船归。</p></div>
+          <div class="bg-cyan-50 rounded-xl p-3"><h5 class="font-bold text-cyan-800 text-xs mb-1"><i class="fa fa-shopping-cart"></i> 补给站</h5>
+            <div class="space-y-1 text-xs text-cyan-700">
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">0km</span><span>📍<strong>洋浦出发</strong>——洋浦是开发区，出发前在市区超市/便利店补水，带1.5L足够</span></div>
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">15km</span><span>⭐<strong>中和镇</strong>——东坡书院所在地，午饭吃东坡肉，补水+休息。镇上有小店</span></div>
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">45km</span><span>📍<strong>和庆镇</strong>——路边小卖部，如果水不够这里补</span></div>
+            </div>
+            <p class="text-[11px] text-cyan-600 mt-2"><i class="fa fa-info-circle"></i> 今天城镇密集、补给完全无忧。是最轻松的一天，好好享受东坡书院和临高渔港。</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-purple-50 rounded-xl p-3"><h5 class="font-bold text-purple-800 text-xs mb-1"><i class="fa fa-home"></i> 住</h5><p class="text-xs text-purple-700">碧桂园金沙滩/维也纳<br><span class="text-purple-400 text-[10px]">~100-150元</span></p></div>
+            <div class="bg-green-50 rounded-xl p-3"><h5 class="font-bold text-green-800 text-xs mb-1"><i class="fa fa-cutlery"></i> 吃</h5><p class="text-xs text-green-700">东坡肉（中和镇午饭）<br>临高烤乳猪+临高粉（晚饭）<br><span class="text-green-400 text-[10px]">~50元/人</span></p></div>
+          </div>
+          <p class="text-[11px] text-stone-400"><i class="fa fa-lightbulb-o text-amber-400"></i> 洋浦→中和镇仅15km，上午悠闲骑+逛书院。中和镇吃午饭。下午中和→临高约30km，轻松到。明天最长，今晚早睡。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Day 6 ===== -->
+    <div class="day-card bg-white rounded-2xl shadow-sm border overflow-hidden">
+      <div class="p-4 cursor-pointer flex items-center gap-3" onclick="toggleDay(this)">
+        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-500 font-bold shrink-0">6</div>
+        <div class="flex-1 min-w-0"><div class="font-bold text-sm">临高 → 澄迈/福山 → 海口</div><div class="text-xs text-stone-400">经福山咖啡小镇休整，进入海口市区</div></div>
+        <div class="text-right shrink-0"><div class="font-bold text-blue-500">~95km</div><div class="text-xs text-stone-400">约6h</div></div>
+        <i class="fa fa-chevron-down text-stone-300 text-sm transition-transform duration-300"></i>
+      </div>
+      <div class="hidden border-t border-stone-50">
+        <a href="https://uri.amap.com/navigation?to=110.3230,20.0440,海口骑楼老街&mode=cycle" target="_blank" rel="noopener" class="nav-btn mx-4 mt-3 flex items-center justify-center gap-2 text-white font-bold py-3 px-4 rounded-xl text-sm"><i class="fa fa-map-marker"></i> 打开高德导航到海口</a>
+        <p class="text-[11px] text-stone-400 text-center mt-2">中午在福山镇停一站喝咖啡，导航会自动沿G225经过</p>
+        <div class="p-4 space-y-3">
+          <div class="bg-amber-50 rounded-xl p-3"><h5 class="font-bold text-amber-800 text-xs mb-1"><i class="fa fa-star"></i> 亮点</h5><p class="text-xs text-amber-700"><strong>福山咖啡小镇</strong>——海南咖啡发源地。中午在福山镇停下，树荫下一杯炭烧咖啡配咖啡糕。推荐福山咖啡馆（侯臣店）。<br><br><strong>海口骑楼老街</strong>——南洋风格骑楼建筑群，环岛骑行完美终点。喝一顿老爸茶庆祝！</p></div>
+          <div class="bg-cyan-50 rounded-xl p-3"><h5 class="font-bold text-cyan-800 text-xs mb-1"><i class="fa fa-shopping-cart"></i> 补给站</h5>
+            <div class="space-y-1 text-xs text-cyan-700">
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">0km</span><span>📍<strong>临高出发</strong>——临高县城超市多，出发前买够水+宝矿力，带点零食</span></div>
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">30km</span><span>📍<strong>多文镇</strong>——路边小卖部补水</span></div>
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">50km</span><span>☕<strong>福山镇</strong>——<strong>今天最重要的休息点</strong>。喝咖啡+吃午饭+补满水。休息30-40分钟再出发</span></div>
+              <div class="flex gap-2"><span class="font-bold shrink-0 w-10">65km</span><span>📍<strong>澄迈县城</strong>——各种商店、餐厅，补给无忧</span></div>
+            </div>
+            <p class="text-[11px] text-cyan-600 mt-2"><i class="fa fa-info-circle"></i> 全程最长但城镇最密集，每15-20km就有人烟。福山是关键休息点——别硬撑跳过，咖啡和休息值回票价。</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-purple-50 rounded-xl p-3"><h5 class="font-bold text-purple-800 text-xs mb-1"><i class="fa fa-home"></i> 住</h5><p class="text-xs text-purple-700">骑楼老街民宿/如家商旅<br><span class="text-purple-400 text-[10px]">~120-200元</span></p></div>
+            <div class="bg-green-50 rounded-xl p-3"><h5 class="font-bold text-green-800 text-xs mb-1"><i class="fa fa-cutlery"></i> 吃</h5><p class="text-xs text-green-700">福山咖啡+糕/海口海南粉<br>骑楼老爸茶（庆祝）<br><span class="text-green-400 text-[10px]">~30-50元/人</span></p></div>
+          </div>
+          <p class="text-[11px] text-stone-400"><i class="fa fa-lightbulb-o text-amber-400"></i> 全程最长但全平路。5:30出发，中午到福山喝咖啡休整，下午45km轻松到海口。累了就在福山/澄迈住一晚变7天。可去517海口站还车。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Packing + Safety -->
+<section>
+  <div class="grid sm:grid-cols-2 gap-3">
+    <div class="bg-white rounded-2xl shadow-sm border p-3">
+      <h3 class="font-bold text-stone-800 mb-2 text-xs flex items-center gap-1"><i class="fa fa-check-square-o text-teal-600"></i>行李清单·一个尾包</h3>
+      <div class="grid grid-cols-2 gap-1" id="checklist">
+        <label class="checklist-item flex items-center gap-1 bg-stone-50 rounded-lg p-2 text-xs cursor-pointer"><input type="checkbox" class="w-3 h-3 text-teal-600 rounded" onchange="saveChecklist()"><span>速干骑行服×2</span></label>
+        <label class="checklist-item flex items-center gap-1 bg-stone-50 rounded-lg p-2 text-xs cursor-pointer"><input type="checkbox" class="w-3 h-3 text-teal-600 rounded" onchange="saveChecklist()"><span>轻薄便服×1</span></label>
+        <label class="checklist-item flex items-center gap-1 bg-stone-50 rounded-lg p-2 text-xs cursor-pointer"><input type="checkbox" class="w-3 h-3 text-teal-600 rounded" onchange="saveChecklist()"><span>防晒袖套+腿套+头巾</span></label>
+        <label class="checklist-item flex items-center gap-1 bg-stone-50 rounded-lg p-2 text-xs cursor-pointer"><input type="checkbox" class="w-3 h-3 text-teal-600 rounded" onchange="saveChecklist()"><span>骑行眼镜</span></label>
+        <label class="checklist-item flex items-center gap-1 bg-stone-50 rounded-lg p-2 text-xs cursor-pointer"><input type="checkbox" class="w-3 h-3 text-teal-600 rounded" onchange="saveChecklist()"><span>防晒霜SPF50+</span></label>
+        <label class="checklist-item flex items-center gap-1 bg-stone-50 rounded-lg p-2 text-xs cursor-pointer"><input type="checkbox" class="w-3 h-3 text-teal-600 rounded" onchange="saveChecklist()"><span>洗漱旅行装</span></label>
+        <label class="checklist-item flex items-center gap-1 bg-stone-50 rounded-lg p-2 text-xs cursor-pointer"><input type="checkbox" class="w-3 h-3 text-teal-600 rounded" onchange="saveChecklist()"><span>充电宝≥10000mAh</span></label>
+        <label class="checklist-item flex items-center gap-1 bg-stone-50 rounded-lg p-2 text-xs cursor-pointer"><input type="checkbox" class="w-3 h-3 text-teal-600 rounded" onchange="saveChecklist()"><span>手机支架</span></label>
+        <label class="checklist-item flex items-center gap-1 bg-stone-50 rounded-lg p-2 text-xs cursor-pointer"><input type="checkbox" class="w-3 h-3 text-teal-600 rounded" onchange="saveChecklist()"><span>备胎+气筒+撬胎棒</span></label>
+        <label class="checklist-item flex items-center gap-1 bg-stone-50 rounded-lg p-2 text-xs cursor-pointer"><input type="checkbox" class="w-3 h-3 text-teal-600 rounded" onchange="saveChecklist()"><span>一次性雨衣</span></label>
+        <label class="checklist-item flex items-center gap-1 bg-stone-50 rounded-lg p-2 text-xs cursor-pointer"><input type="checkbox" class="w-3 h-3 text-teal-600 rounded" onchange="saveChecklist()"><span>身份证+现金</span></label>
+        <label class="checklist-item flex items-center gap-1 bg-stone-50 rounded-lg p-2 text-xs cursor-pointer"><input type="checkbox" class="w-3 h-3 text-teal-600 rounded" onchange="saveChecklist()"><span>骑行手套</span></label>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-sm border p-3">
+      <h3 class="font-bold text-stone-800 mb-2 text-xs flex items-center gap-1"><i class="fa fa-shield text-teal-600"></i>安全备忘</h3>
+      <div class="space-y-2 text-xs">
+        <div class="flex items-start gap-2"><i class="fa fa-clock-o text-teal-500 mt-0.5"></i><span>6:00出发，12:00前收工（午后体感40°C）</span></div>
+        <div class="flex items-start gap-2"><i class="fa fa-map-marker text-teal-500 mt-0.5"></i><span>每天微信共享位置给朋友，到店报平安</span></div>
+        <div class="flex items-start gap-2"><i class="fa fa-moon-o text-teal-500 mt-0.5"></i><span>天黑前务必到住宿点（部分路段无路灯）</span></div>
+        <div class="flex items-start gap-2"><i class="fa fa-tint text-teal-500 mt-0.5"></i><span>每天至少2L水+1瓶电解质</span></div>
+        <div class="flex items-start gap-2"><i class="fa fa-wrench text-teal-500 mt-0.5"></i><span>出发前去车店学10分钟补胎（必须）</span></div>
+        <div class="flex items-start gap-2"><i class="fa fa-shopping-cart text-teal-500 mt-0.5"></i><span>Day3至关重要：东方市区补满再出发</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="bg-white rounded-2xl shadow-sm border overflow-hidden">
+    <div class="grid grid-cols-4 divide-x border-b text-center">
+      <div class="p-3"><div class="text-[10px] text-stone-400">住宿6晚</div><div class="font-bold text-teal-600">~800</div></div>
+      <div class="p-3"><div class="text-[10px] text-stone-400">餐饮6天</div><div class="font-bold text-teal-600">~600</div></div>
+      <div class="p-3"><div class="text-[10px] text-stone-400">租车</div><div class="font-bold text-teal-600">~400</div></div>
+      <div class="p-3"><div class="text-[10px] text-stone-400">其他</div><div class="font-bold text-teal-600">~200</div></div>
+    </div>
+    <div class="p-3 flex items-center justify-between bg-teal-50 text-sm">
+      <span class="font-bold text-teal-800">合计（不含往返交通）</span>
+      <span class="text-xl font-bold text-teal-700">~2,000元</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="fixed bottom-6 right-4 sm:right-8 z-30">
+  <a href="#" onclick="openJournal(event)" class="fab rounded-full flex items-center justify-center text-white text-2xl" title="随手记录"><i class="fa fa-pencil"></i></a>
+</div>
+
+<div class="journal-overlay fixed inset-0 bg-black/50 z-40" id="journalOverlay" onclick="closeJournal()"></div>
+
+<div class="journal-panel fixed bottom-0 left-0 right-0 bg-white rounded-t-2xl z-50 max-h-[85vh] flex flex-col shadow-2xl" id="journalPanel">
+  <div class="flex justify-center pt-2 pb-1"><div class="w-10 h-1 bg-stone-300 rounded-full"></div></div>
+  <div class="px-4 pb-2 flex items-center justify-between border-b border-stone-100">
+    <h3 class="font-bold text-sm text-stone-800"><i class="fa fa-book text-teal-600"></i> 骑行随笔</h3>
+    <div class="flex items-center gap-3"><span class="text-xs text-stone-400" id="entryCount">0条</span><button onclick="closeJournal()" class="text-stone-400 hover:text-stone-600"><i class="fa fa-times text-lg"></i></button></div>
+  </div>
+  <div class="px-4 py-3 flex gap-3">
+    <button onclick="quickPhoto()" class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition"><i class="fa fa-camera text-lg"></i> 拍照</button>
+    <button onclick="quickNote()" class="flex-1 bg-teal-50 hover:bg-teal-100 text-teal-600 font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition"><i class="fa fa-pencil text-lg"></i> 写随笔</button>
+  </div>
+  <input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden" onchange="handlePhoto(event)">
+  <div class="px-4 pb-2 hidden" id="editArea">
+    <textarea id="entryText" placeholder="这一刻的想法…" class="w-full border border-stone-200 rounded-xl p-3 text-sm resize-none focus:outline-none focus:border-teal-400" rows="3"></textarea>
+    <div class="flex items-center justify-between mt-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-stone-400" id="editDayLabel">全程</span>
+        <select id="editDay" class="text-xs border border-stone-200 rounded-lg px-2 py-1" onchange="document.getElementById('editDayLabel').textContent=this.value">
+          <option value="全程">全程</option><option value="Day1">Day1</option><option value="Day2">Day2</option><option value="Day3">Day3</option><option value="Day4">Day4</option><option value="Day5">Day5</option><option value="Day6">Day6</option>
+        </select>
+      </div>
+      <button onclick="saveEntry()" class="bg-teal-600 text-white px-4 py-1.5 rounded-lg text-sm font-bold hover:bg-teal-700 transition">保存</button>
+    </div>
+    <div id="editPhotoPreview" class="mt-2 hidden"><img id="editPhotoImg" class="entry-photo w-full" alt=""></div>
+  </div>
+  <div class="flex-1 overflow-y-auto px-4 pb-6 space-y-3" id="entriesList">
+    <div class="text-center text-stone-300 py-8 text-sm" id="emptyHint"><i class="fa fa-camera-retro text-3xl mb-2 block"></i>还没有记录<br><span class="text-xs">骑车路上停下来，拍照或写几个字</span></div>
+  </div>
+</div>
+
+<script>
+function toggleDay(h){
+  const c=h.parentElement,t=c.querySelector('.hidden'),v=h.querySelector('.fa-chevron-down');
+  document.querySelectorAll('.day-card .hidden').forEach(e=>{if(e!==t)e.classList.add('hidden');});
+  document.querySelectorAll('.day-card .fa-chevron-down').forEach(e=>{if(e!==v)e.style.transform='rotate(0deg)';});
+  if(t.classList.contains('hidden')){t.classList.remove('hidden');v.style.transform='rotate(180deg)';c.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  else {t.classList.add('hidden');v.style.transform='rotate(0deg)';}
+}
+function saveChecklist(){
+  const a=[];document.querySelectorAll('#checklist input[type=checkbox]').forEach(c=>a.push(c.checked));
+  localStorage.setItem('hainan-cycling-checklist',JSON.stringify(a));
+}
+(function(){
+  const s=JSON.parse(localStorage.getItem('hainan-cycling-checklist')||'[]');
+  document.querySelectorAll('#checklist input[type=checkbox]').forEach((c,i)=>{if(s[i])c.checked=true;});
+})();
+
+let entries=JSON.parse(localStorage.getItem('hainan-journal')||'[]'),pendingPhoto=null;
+function openJournal(e){e.preventDefault();document.getElementById('journalPanel').classList.add('open');document.getElementById('journalOverlay').classList.add('open');renderEntries();}
+function closeJournal(){document.getElementById('journalPanel').classList.remove('open');document.getElementById('journalOverlay').classList.remove('open');document.getElementById('editArea').classList.add('hidden');pendingPhoto=null;}
+function quickPhoto(){pendingPhoto=null;document.getElementById('editPhotoPreview').classList.add('hidden');document.getElementById('editArea').classList.add('hidden');document.getElementById('photoInput').click();}
+function handlePhoto(e){
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=function(ev){compressAndStore(ev.target.result,function(c){pendingPhoto=c;document.getElementById('editPhotoPreview').classList.remove('hidden');document.getElementById('editPhotoImg').src=c;document.getElementById('editArea').classList.remove('hidden');document.getElementById('entryText').value='';document.getElementById('entryText').focus();});};
+  r.readAsDataURL(f);e.target.value='';
+}
+function compressAndStore(u,cb){
+  const i=new Image();i.onload=function(){if(i.width<=800){cb(u);return;}const cv=document.createElement('canvas'),r=800/i.width;cv.width=800;cv.height=i.height*r;cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height);cb(cv.toDataURL('image/jpeg',0.6));};i.src=u;
+}
+function quickNote(){pendingPhoto=null;document.getElementById('editPhotoPreview').classList.add('hidden');document.getElementById('editArea').classList.remove('hidden');document.getElementById('entryText').value='';document.getElementById('entryText').focus();}
+function saveEntry(){
+  const t=document.getElementById('entryText').value.trim();if(!t&&!pendingPhoto)return;
+  entries.unshift({id:Date.now(),day:document.getElementById('editDay').value,text:t,photo:pendingPhoto||null,time:new Date().toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})});
+  if(entries.length>80)entries=entries.slice(0,80);localStorage.setItem('hainan-journal',JSON.stringify(entries));
+  document.getElementById('editArea').classList.add('hidden');pendingPhoto=null;document.getElementById('entryText').value='';renderEntries();
+}
+function deleteEntry(id){if(!confirm('删除？'))return;entries=entries.filter(e=>e.id!==id);localStorage.setItem('hainan-journal',JSON.stringify(entries));renderEntries();}
+function renderEntries(){
+  document.getElementById('entryCount').textContent=entries.length+'条';const l=document.getElementById('entriesList'),m=document.getElementById('emptyHint');
+  if(entries.length===0){l.innerHTML='';l.appendChild(m);return;}
+  l.innerHTML=entries.map(e=>`<div class="bg-stone-50 rounded-xl p-3"><div class="flex items-center justify-between mb-1.5"><span class="text-xs font-bold text-teal-600">${e.day} · ${e.time}</span><button onclick="deleteEntry(${e.id})" class="text-stone-300 hover:text-red-400 text-xs"><i class="fa fa-trash"></i></button></div>${e.photo?`<img src="${e.photo}" class="entry-photo w-full mb-2" loading="lazy">`:''}${e.text?`<p class="text-xs text-stone-700 whitespace-pre-wrap">${e.text}</p>`:''}</div>`).join('');
+}
+</script>
+</body>
+</html>
